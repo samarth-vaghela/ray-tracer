@@ -1,3 +1,6 @@
+#include "color.h"
+#include "vec3.h"
+
 #include <iostream>
 int main(){
 	int image_width = 256;
@@ -6,14 +9,8 @@ int main(){
 	for(int j=0;j<image_height;j++){
 		for(int i=0;i<image_width;i++){
 			std::clog << "\rLines remaining: " << (image_height-j) << " " << std::flush;
-			auto r = double(i)/image_width;
-			auto g = double(j)/image_height;
-			auto b = (r+g)/2;
-
-			int ir = int(255.999 * r);
-			int ig = int(255.999 * g);
-			int ib = int(255.999 * b);
-			std::cout << ir << " " << ig << " "<<ib <<"\n";
+			auto pixel_color = color(double(i)/image_width,double(j)/image_height,(double(i)/image_width+double(j)/image_height)/2);
+			write_color(std::cout, pixel_color);
 		}
 	}
 	std::clog << "\rDunn .                          \nCaptain forever\n";
