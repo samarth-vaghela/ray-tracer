@@ -8,6 +8,7 @@ g++ main.cc -o main.out
 ./main.out > image.ppm
 ```
 You can later convert ppm image to png or jpg using different ways.
+
 For example, using ffmpeg:
 ```bash
 ffmpeg -i image.ppm image.png
